@@ -30,8 +30,8 @@ onMounted(async () => {
 const bookName = ref("default")
 const newBookName = ref("default")
 const pages = reactive(
-  Array.from({ length: 8 }, (_x, i) => ({
-  pageNumber: i+1,
+  Array.from({ length: 7 }, (_x, i) => ({
+  pageNumber: i+2,
   imgData: ref("")
 }))
 )
@@ -97,10 +97,26 @@ const onFileChange = (page, event) => {
   </fieldset>
   <PrintSettings v-model="orientation"/>
   <Booklet :orientation>
+    <BookletPage :pageNumber=1>
+      <fieldset class="character-info">
+        <input type="text" id="name" class="character-name"><br>
+        <label for="name">Character Name</label><br><br>
+        <input type="text" id="class"><br>
+        <label for="class">Class & Level</label><br><br>
+        <input type="text" id="background"><br>
+        <label for="background">Background</label><br><br>
+        <input type="text" id="player"><br>
+        <label for="player">Player Name</label><br><br>
+        <input type="text" id="race"><br>
+        <label for="race">Race</label><br><br>
+        <input type="text" id="alignment"><br>
+        <label for="alignment">Alignment</label>
+      </fieldset>
+    </BookletPage>
     <BookletPage
       v-for="(page, i) in pages"
-      :pageNumber="i+1"
-      :key="'bookPage'+(i+1)"
+      :pageNumber="i+2"
+      :key="'bookPage'+(i+2)"
       :style="{backgroundImage: 'url(' + page.imgData + ')'}"
     >
       <form @submit.prevent>
@@ -132,5 +148,23 @@ const onFileChange = (page, event) => {
 }
 fieldset {
   margin: 1em;
+}
+
+.character-info {
+  width: 100%;
+  border: 0;
+
+  input {
+    width: 100%;
+    border-left: 0;
+    border-right: 0;
+    border-top: 0;
+    height: 1rem;
+    font-size: 1rem;
+  }
+  .character-name {
+    font-size: 2.5vw;
+    height: 2rem;
+  }
 }
 </style>
